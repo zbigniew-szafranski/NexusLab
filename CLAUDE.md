@@ -13,7 +13,7 @@ Projekt jest na etapie wczesnego MVP. Infrastruktura działa. Aplikacja Django j
 Wszystkie usługi działają na jednym VPS-ie Hostinger (Ubuntu 22.04, IP: `72.62.115.222`):
 
 - **Traefik v2.11** (Docker, porty 80/443) — główny reverse proxy + SSL (Let's Encrypt)
-- **Django 5.0** (Gunicorn :8000) — aplikacja webowa, zarządzana przez Supervisor
+- **Django 5.2 LTS** (Gunicorn :8000) — aplikacja webowa, zarządzana przez Supervisor
 - **PostgreSQL 16** (localhost:5432) — baza danych `nexuslab_db`, użytkownik `nexuslab_user`
 - **n8n** (Docker, port 5678) — workflow automatyzacji (scraper Gratka co godzinę)
 - **Redis** (localhost:6379) — broker wiadomości Celery
@@ -87,7 +87,7 @@ W `config/middleware.py`:
 
 ## Stack technologiczny
 
-- **Backend:** Django 5.0, DRF, django-allauth, django-environ, celery, psycopg2-binary
+- **Backend:** Django 5.2 LTS, DRF, django-allauth 65, django-environ, celery, psycopg2-binary
 - **Frontend:** HTMX + Alpine.js + Tailwind CSS CDN (renderowanie po stronie serwera, bez frameworków JS)
 - **AI:** Anthropic Claude API (chatbot, przyszłe ocenianie ofert)
 - **Email:** Gmail SMTP (hasło aplikacji, port 587 TLS). Szablony emaili po polsku w `templates/account/email/`
@@ -110,6 +110,12 @@ python manage.py createsuperuser             # tworzenie administratora
 python manage.py collectstatic --noinput     # zbieranie plików statycznych
 python manage.py backfill_subscriptions      # tworzenie subskrypcji dla istniejących userów
 
+# Testy (SQLite w pamięci, bez .env, Redisa i Postgresa)
+python manage.py test --settings=config.settings.test
+
+# Znane podatności w bibliotekach
+pip install pip-audit && pip-audit -r requirements.txt
+
 # Celery
 celery -A config worker --loglevel=info      # worker
 celery -A config beat --loglevel=info        # scheduler
@@ -128,6 +134,10 @@ cd /var/www/nexuslab && ./deploy.sh
 Konfiguracja podzielona na pliki:
 - `config/settings/base.py` — wspólne ustawienia, używa `django-environ` do odczytu `.env`
 - `config/settings/production.py` — rozszerza base o zabezpieczenia produkcyjne (SSL redirect, secure cookies itd.)
+- `config/settings/test.py` — testy: SQLite w pamięci, e-maile i cache w pamięci (`apps/accounts/tests.py`)
+
+Biblioteki wymagają **Pythona 3.11+** (Pillow 13, django-allauth 65). allauth 65: ustawienia
+`ACCOUNT_LOGIN_METHODS` i `ACCOUNT_SIGNUP_FIELDS` (stare `ACCOUNT_AUTHENTICATION_METHOD`, `ACCOUNT_EMAIL_REQUIRED` itp. są wycofane).
 
 Punkt wejścia WSGI: `config.wsgi:application`. Na produkcji ustaw `DJANGO_SETTINGS_MODULE=config.settings.production`.
 

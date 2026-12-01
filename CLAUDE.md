@@ -134,7 +134,6 @@ cd /var/www/nexuslab && ./deploy.sh
 Konfiguracja podzielona na pliki:
 - `config/settings/base.py` — wspólne ustawienia, używa `django-environ` do odczytu `.env`
 - `config/settings/production.py` — rozszerza base o zabezpieczenia produkcyjne (SSL redirect, secure cookies itd.)
-
 - `config/settings/test.py` — testy: SQLite w pamięci, e-maile i cache w pamięci (`apps/accounts/tests.py`)
 
 Biblioteki wymagają **Pythona 3.11+** (Pillow 13, django-allauth 65). allauth 65: ustawienia

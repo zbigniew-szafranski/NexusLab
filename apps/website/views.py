@@ -73,13 +73,13 @@ TESTIMONIALS = [
                  'miejscu, generowanie maili nieprawdopodobnie usprawnione, a oszczędność czasu — '
                  'bezcenna. Szczerze polecam i dziękuję, bo już widzę, jak bardzo mi to pomoże.',
         'name': 'Agnieszka',
-        'role': 'Doradczyni Green Ways · użytkowniczka Flowmail',
+        'role': 'Doradczyni sprzedaży · użytkowniczka Flowmail',
     },
     {
         'quote': 'Polecam wszystkim, aplikacja jest super ułatwieniem pracy. Dziękuję za możliwość '
                  'korzystania z niej.',
         'name': 'Danuta',
-        'role': 'Doradczyni Green Ways · użytkowniczka Flowmail',
+        'role': 'Doradczyni sprzedaży · użytkowniczka Flowmail',
     },
 ]
 
